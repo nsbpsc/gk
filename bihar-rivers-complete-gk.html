@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>बिहार की नदियाँ | Complete BPSC GK</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Outfit:wght@300;400;600;700;800;900&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #03080F;
+  --surface: #08111C;
+  --surface2: #0D1A28;
+  --surface3: #112032;
+  --border: rgba(255,255,255,0.06);
+  --border2: rgba(255,255,255,0.1);
+
+  /* River type colors */
+  --ganga-c: #3B9EFF;
+  --north-c: #22C55E;
+  --south-c: #F97316;
+  --text: #E8F4FD;
+  --text-muted: rgba(232,244,253,0.5);
+  --text-dim: rgba(232,244,253,0.25);
+
+  --gold: #F0C040;
+  --saffron: #FF6B35;
+  --emerald: #10B981;
+  --sky: #38BDF8;
+  --rose: #FB7185;
+  --violet: #A78BFA;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Water wave bg */
+body::before {
+  content:'';
+  position: fixed; inset:0;
+  background:
+    radial-gradient(ellipse 120% 60% at 10% 20%, rgba(59,158,255,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 80% 80% at 90% 80%, rgba(34,197,94,0.04) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 50% 50%, rgba(249,115,22,0.03) 0%, transparent 60%);
+  pointer-events:none; z-index:0;
+}
+
+/* ===== SCREENS ===== */
+.screen { display:none; position:relative; z-index:1; min-height:100vh; padding-bottom:80px; }
+.screen.active { display:block; }
+
+/* ===== INTRO SCREEN ===== */
+#s-intro {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  min-height:100vh; text-align:center; padding:40px 20px;
+}
+#s-intro.active { display:flex; }
+
+.wave-title {
+  position:relative; margin-bottom:8px;
+}
+.wave-title svg {
+  width:min(700px,90vw); height:auto;
+  filter: drop-shadow(0 0 40px rgba(59,158,255,0.3));
+}
+
+.intro-main {
+  font-family:'Outfit',sans-serif;
+  font-size:clamp(52px,11vw,110px);
+  font-weight:900; line-height:0.9;
+  letter-spacing:-3px;
+  color:white;
+  animation: rise 0.8s ease both;
+}
+.intro-main .wave-word {
+  display:inline-block;
+  background: linear-gradient(180deg, #7DD3FC 0%, #3B9EFF 40%, #0EA5E9 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  position:relative;
+}
+.intro-main .wave-word::after {
+  content:'〜';
+  position:absolute; bottom:-20px; left:0; right:0;
+  font-size:24px; text-align:center;
+  -webkit-text-fill-color: rgba(59,158,255,0.4);
+  animation: waveAnim 2s ease-in-out infinite;
+}
+.intro-sub-hindi {
+  font-family:'Tiro Devanagari Hindi',serif;
+  font-size:clamp(16px,3vw,24px); color:var(--text-muted);
+  margin-top:32px; animation: rise 0.8s 0.2s ease both;
+}
+
+.intro-meta {
+  display:flex; gap:12px; flex-wrap:wrap; justify-content:center;
+  margin-top:32px; animation: rise 0.8s 0.4s ease both;
+}
+.meta-chip {
+  background: var(--surface2); border:1px solid var(--border2);
+  border-radius:12px; padding:14px 20px; text-align:center;
+}
+.meta-num { font-family:'IBM Plex Mono',monospace; font-size:26px; font-weight:700; }
+.meta-label { font-size:10px; color:var(--text-muted); letter-spacing:1.5px; text-transform:uppercase; margin-top:2px; }
+
+.river-type-legend {
+  display:flex; gap:16px; flex-wrap:wrap; justify-content:center;
+  margin-top:28px; animation: rise 0.8s 0.5s ease both;
+}
+.legend-item {
+  display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600;
+}
+.legend-dot { width:10px; height:10px; border-radius:50%; }
+
+.start-btn {
+  margin-top:40px;
+  background: linear-gradient(135deg, #0EA5E9, #3B9EFF, #7DD3FC);
+  color:#001220; border:none; padding:18px 60px;
+  border-radius:50px; font-size:18px; font-weight:800;
+  font-family:'Outfit',sans-serif; cursor:pointer;
+  box-shadow: 0 0 60px rgba(59,158,255,0.4);
+  transition:transform 0.2s, box-shadow 0.2s;
+  animation: rise 0.8s 0.6s ease both;
+  letter-spacing:0.5px;
+}
+.start-btn:hover { transform:translateY(-4px) scale(1.02); box-shadow:0 0 80px rgba(59,158,255,0.6); }
+
+/* ===== PAGE HEADER ===== */
+.page-header {
+  padding: 40px 24px 28px; text-align:center; position:sticky; top:0;
+  background: rgba(3,8,15,0.92); backdrop-filter:blur(20px);
+  z-index:50; border-bottom:1px solid var(--border);
+}
+.page-tag {
+  font-family:'IBM Plex Mono',monospace; font-size:9px;
+  letter-spacing:4px; color:var(--sky); text-transform:uppercase; margin-bottom:6px;
+}
+.page-h2 {
+  font-size:clamp(22px,4vw,36px); font-weight:800; color:white;
+}
+.page-h2 em { font-style:normal; color:var(--sky); }
+.page-sub { font-size:13px; color:var(--text-muted); margin-top:4px; font-family:'Tiro Devanagari Hindi',serif; }
+
+/* ===== SEARCH & FILTER ===== */
+.toolbar {
+  max-width:1100px; margin:24px auto; padding:0 20px;
+  display:flex; flex-direction:column; gap:12px;
+}
+.search-wrap { position:relative; }
+.search-inp {
+  width:100%; background:var(--surface2); border:1px solid var(--border2);
+  border-radius:14px; padding:14px 18px 14px 46px;
+  color:white; font-size:14px; font-family:'Outfit',sans-serif;
+  outline:none; transition:border-color 0.2s;
+}
+.search-inp:focus { border-color:var(--sky); }
+.search-inp::placeholder { color:var(--text-dim); }
+.s-icon { position:absolute; left:16px; top:50%; transform:translateY(-50%); font-size:16px; pointer-events:none; }
+
+.filter-strip { display:flex; gap:8px; flex-wrap:wrap; }
+.fbtn {
+  padding:6px 14px; border-radius:20px; font-size:11px; font-weight:700;
+  border:1px solid var(--border2); background:transparent;
+  color:var(--text-muted); cursor:pointer; font-family:'Outfit',sans-serif;
+  transition:all 0.2s; letter-spacing:0.3px;
+}
+.fbtn:hover { border-color:var(--sky); color:var(--sky); }
+.fbtn.on { background:var(--sky); border-color:var(--sky); color:#001220; }
+.fbtn.ganga-f.on { background:var(--ganga-c); border-color:var(--ganga-c); }
+.fbtn.north-f.on { background:var(--north-c); border-color:var(--north-c); }
+.fbtn.south-f.on { background:var(--south-c); border-color:var(--south-c); }
+
+.res-count {
+  font-family:'IBM Plex Mono',monospace; font-size:10px;
+  color:var(--text-dim); text-align:right;
+  max-width:1100px; margin:0 auto; padding:0 20px 8px;
+}
+
+/* ===== RIVER CARDS ===== */
+.rivers-container {
+  max-width:1100px; margin:0 auto; padding:0 20px;
+  display:flex; flex-direction:column; gap:18px;
+}
+
+.river-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:22px; overflow:hidden;
+  transition:transform 0.2s, box-shadow 0.2s;
+  animation: rise 0.4s ease both;
+}
+.river-card:hover { transform:translateY(-3px); box-shadow:0 16px 48px rgba(0,0,0,0.5); }
+
+/* Top band */
+.rc-band {
+  height:4px; width:100%;
+}
+
+.rc-header {
+  padding:22px 24px 18px;
+  display:flex; align-items:flex-start; gap:20px;
+  border-bottom:1px solid var(--border);
+  cursor:pointer; position:relative;
+}
+
+.rc-emoji { font-size:44px; flex-shrink:0; filter:drop-shadow(0 0 16px rgba(59,158,255,0.4)); }
+
+.rc-title-block { flex:1; }
+.rc-name-en { font-size:22px; font-weight:800; color:white; line-height:1; }
+.rc-name-hi { font-family:'Tiro Devanagari Hindi',serif; font-size:16px; color:var(--text-muted); margin-top:4px; }
+.rc-tagline { font-size:12px; color:var(--text-dim); margin-top:6px; font-style:italic; }
+
+.rc-badges { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+.rc-badge {
+  padding:4px 10px; border-radius:8px; font-size:10px; font-weight:700;
+  letter-spacing:0.5px; text-transform:uppercase; border:1px solid;
+}
+
+.rc-stats-row {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+  background:var(--border);
+}
+.rc-stat {
+  background:var(--surface); padding:14px 18px;
+  display:flex; flex-direction:column; gap:4px;
+}
+.rc-stat-label { font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--text-dim); }
+.rc-stat-val { font-size:14px; font-weight:700; color:var(--text); font-family:'IBM Plex Mono',monospace; }
+
+/* Expandable body */
+.rc-body { display:none; padding:22px 24px; }
+.rc-body.open { display:block; }
+
+.rc-section { margin-bottom:20px; }
+.rc-section:last-child { margin-bottom:0; }
+.rc-section-title {
+  font-size:10px; font-weight:700; letter-spacing:3px; text-transform:uppercase;
+  color:var(--text-dim); margin-bottom:12px;
+  display:flex; align-items:center; gap:8px;
+}
+.rc-section-title::after { content:''; flex:1; height:1px; background:var(--border); }
+
+/* Districts flow */
+.districts-flow {
+  display:flex; flex-wrap:wrap; align-items:center; gap:6px;
+}
+.dist-node {
+  background:var(--surface2); border:1px solid var(--border2);
+  border-radius:10px; padding:6px 12px; font-size:12px; font-weight:600; color:var(--text);
+}
+.dist-arrow { color:var(--text-dim); font-size:14px; }
+
+/* Info grid */
+.info-grid {
+  display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:10px;
+}
+.info-cell {
+  background:var(--surface2); border:1px solid var(--border);
+  border-radius:12px; padding:12px 14px;
+}
+.info-cell-label { font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--text-dim); margin-bottom:4px; }
+.info-cell-val { font-size:13px; font-weight:600; color:var(--text); line-height:1.4; }
+
+/* Dams list */
+.dams-list { display:flex; flex-direction:column; gap:8px; }
+.dam-item {
+  display:grid; grid-template-columns:20px 1fr auto;
+  gap:10px; align-items:center;
+  background:var(--surface2); border:1px solid var(--border);
+  border-radius:12px; padding:12px 14px;
+}
+.dam-num { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--text-dim); font-weight:700; }
+.dam-name { font-size:13px; font-weight:700; color:var(--text); }
+.dam-sub { font-size:11px; color:var(--text-muted); margin-top:2px; }
+.dam-loc { font-size:11px; color:var(--sky); font-weight:600; text-align:right; }
+
+/* Features */
+.features-list { display:flex; flex-direction:column; gap:8px; }
+.feat-item {
+  display:flex; gap:10px; align-items:flex-start;
+  background:var(--surface2); border-radius:10px; padding:10px 12px;
+  font-size:12px; color:var(--text-muted); line-height:1.5;
+}
+.feat-icon { font-size:14px; flex-shrink:0; margin-top:1px; }
+
+/* BPSC tip */
+.bpsc-tip {
+  background: linear-gradient(135deg, rgba(255,107,53,0.08), rgba(240,192,64,0.06));
+  border:1px solid rgba(255,107,53,0.25); border-radius:14px; padding:16px 18px;
+}
+.bpsc-tip-head {
+  font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+  color:var(--saffron); margin-bottom:8px; display:flex; align-items:center; gap:6px;
+}
+.bpsc-tip-body {
+  font-size:13px; color:rgba(255,200,140,0.9); line-height:1.7;
+  font-family:'Tiro Devanagari Hindi',serif;
+}
+
+/* Tributaries */
+.trib-chips { display:flex; flex-wrap:wrap; gap:6px; }
+.trib-chip {
+  padding:5px 12px; border-radius:20px; font-size:11px; font-weight:600;
+  background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);
+  color:var(--text-muted);
+}
+
+/* Expand toggle */
+.expand-btn {
+  position:absolute; right:20px; top:50%; transform:translateY(-50%);
+  background:rgba(255,255,255,0.06); border:1px solid var(--border2);
+  border-radius:50%; width:32px; height:32px; display:flex; align-items:center; justify-content:center;
+  font-size:14px; color:var(--text-muted); cursor:pointer; transition:all 0.2s;
+  user-select:none;
+}
+.expand-btn.open { transform:translateY(-50%) rotate(180deg); background:var(--sky); color:#001220; }
+
+/* ===== REVISION SCREEN ===== */
+#s-revision { padding:0 0 80px; }
+.rev-body { max-width:1100px; margin:0 auto; padding:24px 20px; }
+
+.rev-section { margin-bottom:32px; }
+.rev-sec-title {
+  font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase;
+  color:var(--gold); margin-bottom:16px; display:flex; align-items:center; gap:10px;
+}
+.rev-sec-title::after { content:''; flex:1; height:1px; background:rgba(240,192,64,0.2); }
+
+.compare-table {
+  width:100%; border-collapse:collapse; border-radius:16px; overflow:hidden;
+}
+.compare-table th {
+  background:var(--surface2); padding:12px 16px;
+  text-align:left; font-size:10px; letter-spacing:2px; text-transform:uppercase;
+  color:var(--text-dim); font-weight:700; border-bottom:1px solid var(--border);
+}
+.compare-table td {
+  padding:12px 16px; font-size:13px; border-bottom:1px solid var(--border);
+  background:var(--surface); transition:background 0.15s;
+}
+.compare-table tr:hover td { background:var(--surface2); }
+.compare-table tr:last-child td { border-bottom:none; }
+.td-river { font-weight:700; }
+.td-mono { font-family:'IBM Plex Mono',monospace; font-size:12px; }
+
+.pyq-grid { display:flex; flex-direction:column; gap:10px; }
+.pyq-card {
+  background:var(--surface); border:1px solid var(--border);
+  border-left:3px solid var(--saffron);
+  border-radius:14px; padding:16px 18px;
+}
+.pyq-n { font-family:'IBM Plex Mono',monospace; font-size:9px; color:var(--saffron); font-weight:700; letter-spacing:2px; margin-bottom:6px; }
+.pyq-q { font-size:14px; color:var(--text); line-height:1.6; font-family:'Tiro Devanagari Hindi',serif; }
+.pyq-a { margin-top:8px; font-size:12px; color:var(--emerald); font-weight:700; }
+
+/* ===== BOTTOM NAV ===== */
+.bnav {
+  position:fixed; bottom:0; left:0; right:0;
+  background:rgba(3,8,15,0.95); backdrop-filter:blur(24px);
+  border-top:1px solid var(--border); z-index:100;
+  display:flex; justify-content:center;
+}
+.bnav-inner { display:flex; max-width:500px; width:100%; }
+.bnav-item {
+  flex:1; display:flex; flex-direction:column; align-items:center; gap:3px;
+  padding:11px 8px 14px; cursor:pointer; border-bottom:2px solid transparent;
+  color:var(--text-dim); font-size:9px; font-weight:700; letter-spacing:1px;
+  text-transform:uppercase; transition:all 0.2s; font-family:'IBM Plex Mono',monospace;
+}
+.bnav-item:hover { color:var(--text-muted); }
+.bnav-item.on { color:var(--sky); border-bottom-color:var(--sky); }
+.bnav-icon { font-size:20px; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes rise { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+@keyframes waveAnim { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
+@keyframes flowPulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+.stagger > *:nth-child(1){animation-delay:.04s}
+.stagger > *:nth-child(2){animation-delay:.08s}
+.stagger > *:nth-child(3){animation-delay:.12s}
+.stagger > *:nth-child(4){animation-delay:.16s}
+.stagger > *:nth-child(5){animation-delay:.20s}
+.stagger > *:nth-child(6){animation-delay:.24s}
+.stagger > *:nth-child(7){animation-delay:.28s}
+.stagger > *:nth-child(8){animation-delay:.32s}
+.stagger > *:nth-child(9){animation-delay:.36s}
+.stagger > *:nth-child(10){animation-delay:.40s}
+.stagger > *:nth-child(n+11){animation-delay:.44s}
+
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.08);border-radius:3px}
+
+@media(max-width:640px){
+  .rc-stats-row{grid-template-columns:1fr 1fr}
+  .info-grid{grid-template-columns:1fr 1fr}
+  .compare-table{font-size:11px}
+  .compare-table th,.compare-table td{padding:8px 10px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== INTRO ===== -->
+<div class="screen active" id="s-intro">
+  <p class="intro-sub-hindi" style="margin-top:0;margin-bottom:16px;animation:rise 0.6s ease both">📚 BPSC Visual GK Series — बिहार Static GK</p>
+  <div class="intro-main" style="animation:rise 0.7s 0.1s ease both">
+    BIHAR KI<br>
+    <span class="wave-word">NADIYAN</span>
+  </div>
+  <p class="intro-sub-hindi">बिहार की नदियाँ — उद्गम · लंबाई · जिले · मुहाना · बाँध · विशेषताएँ</p>
+
+  <div class="intro-meta">
+    <div class="meta-chip"><div class="meta-num" style="color:var(--sky)">14</div><div class="meta-label">प्रमुख नदियाँ</div></div>
+    <div class="meta-chip"><div class="meta-num" style="color:var(--emerald)">9</div><div class="meta-label">उत्तरी सहायक</div></div>
+    <div class="meta-chip"><div class="meta-num" style="color:var(--saffron)">4</div><div class="meta-label">दक्षिणी सहायक</div></div>
+    <div class="meta-chip"><div class="meta-num" style="color:var(--gold)">20+</div><div class="meta-label">प्रमुख बाँध</div></div>
+  </div>
+
+  <div class="river-type-legend">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--ganga-c)"></div><span>गंगा (मुख्य)</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--north-c)"></div><span>उत्तरी सहायक (नेपाल/हिमालय से)</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--south-c)"></div><span>दक्षिणी सहायक (पठार से)</span></div>
+  </div>
+
+  <button class="start-btn" onclick="showScreen('s-rivers')">नदियाँ देखें →</button>
+</div>
+
+<!-- ===== RIVERS SCREEN ===== -->
+<div class="screen" id="s-rivers">
+  <div class="page-header">
+    <div class="page-tag">BIHAR RIVERS — COMPLETE DATA</div>
+    <h2 class="page-h2">बिहार की <em>सभी नदियाँ</em></h2>
+    <p class="page-sub">उद्गम · जिले · मुहाना · लंबाई · बाँध · BPSC Tips</p>
+  </div>
+
+  <div class="toolbar">
+    <div class="search-wrap">
+      <span class="s-icon">🔍</span>
+      <input class="search-inp" id="searchInp" type="text" placeholder="नदी का नाम खोजें... Ganga, Kosi, Son, Gandak...">
+    </div>
+    <div class="filter-strip">
+      <button class="fbtn on" data-f="all" onclick="setF('all',this)">सभी (14)</button>
+      <button class="fbtn ganga-f" data-f="main" onclick="setF('main',this)">🌊 मुख्य नदी</button>
+      <button class="fbtn north-f" data-f="north" onclick="setF('north',this)">⬆️ उत्तरी सहायक</button>
+      <button class="fbtn south-f" data-f="south" onclick="setF('south',this)">⬇️ दक्षिणी सहायक</button>
+    </div>
+  </div>
+  <div class="res-count" id="resCount">14 नदियाँ</div>
+  <div class="rivers-container stagger" id="rivContainer"></div>
+</div>
+
+<!-- ===== REVISION SCREEN ===== -->
+<div class="screen" id="s-revision">
+  <div class="page-header">
+    <div class="page-tag">QUICK REVISION + PYQ</div>
+    <h2 class="page-h2"><em>परीक्षा</em> तैयारी</h2>
+    <p class="page-sub">तुलना तालिका · PYQ Pattern · महत्वपूर्ण तथ्य</p>
+  </div>
+  <div class="rev-body" id="revBody"></div>
+</div>
+
+<!-- ===== BOTTOM NAV ===== -->
+<nav class="bnav">
+  <div class="bnav-inner">
+    <div class="bnav-item on" id="bn-intro" onclick="showScreen('s-intro')">
+      <span class="bnav-icon">🏠</span>HOME
+    </div>
+    <div class="bnav-item" id="bn-rivers" onclick="showScreen('s-rivers')">
+      <span class="bnav-icon">🌊</span>RIVERS
+    </div>
+    <div class="bnav-item" id="bn-revision" onclick="showScreen('s-revision')">
+      <span class="bnav-icon">📋</span>REVISION
+    </div>
+  </div>
+</nav>
+
+<script>
+// ============================================================
+//  COMPLETE RIVERS DATA
+// ============================================================
+const RIVERS = [
+  {
+    id:'ganga', name:'Ganga', hindi:'गंगा नदी', type:'main',
+    emoji:'🌊', tagline:'"बिहार की जीवनरेखा" — बिहार को दो भागों में बाँटती है',
+    color:'#3B9EFF', gradient:'#3B9EFF,#7DD3FC',
+    origin:'गंगोत्री हिमनद, गोमुख, उत्तराखंड (3,892 मी ऊँचाई)',
+    originState:'उत्तराखंड',
+    totalLength:'2,525 km',
+    biharLength:'~445 km',
+    mouth:'गंगा सागर (Bay of Bengal), पश्चिम बंगाल',
+    direction:'पश्चिम → पूर्व',
+    entryPoint:'चौसा / बक्सर (बिहार में प्रवेश)',
+    exitPoint:'राजमहल, झारखंड',
+    districts:['बक्सर','भोजपुर (आरा)','सारण (छपरा)','पटना','वैशाली','समस्तीपुर','बेगूसराय','मुंगेर','भागलपुर','कटिहार'],
+    leftTrib:['घाघरा','गंडक','बूढ़ी गंडक','बागमती','कमला-बलान','कोसी','महानंदा'],
+    rightTrib:['सोन','पुनपुन','फल्गु (जिला गया में)'],
+    dams:[
+      {num:'1',name:'फरक्का बैराज',sub:'Farakka Barrage',loc:'पश्चिम बंगाल (गंगा-हुगली)',detail:'1975 में निर्मित, भारत-बांग्लादेश जल विवाद का केंद्र'},
+      {num:'2',name:'गांधी सेतु',sub:'Gandhi Setu, Patna',loc:'पटना — हाजीपुर',detail:'5.6 km — एशिया का एक बार सबसे लंबा नदी पुल'}
+    ],
+    features:[
+      {icon:'🗺️',text:'बिहार को उत्तर बिहार और दक्षिण बिहार में विभाजित करती है'},
+      {icon:'📐',text:'बिहार में पश्चिम से पूर्व की ओर ~445 km बहती है'},
+      {icon:'🏛️',text:'पटना (पाटलिपुत्र), बक्सर, भागलपुर — सभी गंगा तट पर'},
+      {icon:'⚓',text:'राष्ट्रीय जलमार्ग-1 (NW-1): प्रयागराज–हल्दिया (1620 km)'},
+      {icon:'🌱',text:'गंगा का मैदान — बिहार की कृषि का आधार'},
+      {icon:'🐬',text:'गंगा डॉल्फिन (शिशुमार) — राष्ट्रीय जलीय जीव, बिहार में सर्वाधिक'}
+    ],
+    bpscTip:'गंगा बिहार में बक्सर से प्रवेश करती है। बाईं सहायक नदियाँ नेपाल/हिमालय से, दाईं सहायक पठार से आती हैं। गांधी सेतु (पटना-हाजीपुर) बिहार का प्रतीक। NW-1 परीक्षा में आता है।',
+    badges:[{text:'मुख्य नदी',c:'#3B9EFF'},{text:'NW-1',c:'#7DD3FC'},{text:'National River',c:'#60A5FA'}]
+  },
+
+  {
+    id:'kosi', name:'Kosi', hindi:'कोसी नदी', type:'north',
+    emoji:'😢', tagline:'"बिहार का शोक" — अपना मार्ग बदलने वाली नदी',
+    color:'#EF4444', gradient:'#EF4444,#FCA5A5',
+    origin:'सात धाराओं का संगम — सप्तकोशी (तिब्बत/नेपाल हिमालय)',
+    originState:'तिब्बत/नेपाल',
+    totalLength:'720 km',
+    biharLength:'~260 km',
+    mouth:'गंगा में मिलती है — कटिहार जिले में (कुरसेला के पास)',
+    direction:'उत्तर → दक्षिण (नेपाल से बिहार)',
+    entryPoint:'भीमनगर / सुपौल जिला',
+    exitPoint:'कटिहार (गंगा में)',
+    districts:['सुपौल','सहरसा','मधेपुरा','पूर्णिया','कटिहार'],
+    leftTrib:['तिलयुगा','भुतही बलान'],
+    rightTrib:['बाग मती (अलग)'],
+    dams:[
+      {num:'1',name:'कोसी बैराज',sub:'Kosi Barrage, Birpur',loc:'वीरपुर, सुपौल',detail:'1963 में भारत-नेपाल संयुक्त परियोजना। 1150 मीटर लंबा। पूर्व का विशालतम बैराज।'},
+      {num:'2',name:'हनुमान नगर बैराज',sub:'Hanuman Nagar Barrage',loc:'नेपाल में',detail:'नेपाल सरकार द्वारा निर्मित, कोसी नियंत्रण हेतु'}
+    ],
+    features:[
+      {icon:'😢',text:'"बिहार का शोक" — प्रतिवर्ष भीषण बाढ़, लाखों प्रभावित'},
+      {icon:'🏃',text:'200 वर्षों में अपना मार्ग 120 km तक बदल चुकी है (पश्चिम से पूर्व)'},
+      {icon:'💧',text:'7 धाराएँ (सप्तकोशी): तमोर, अरुण, सन कोसी, दूधकोसी, भोटे कोसी, लिखू, इंद्रावती'},
+      {icon:'🌊',text:'2008 की कोसी बाढ़ — कुसहा तटबंध टूटा, 50 लाख प्रभावित, 500 मरे'},
+      {icon:'🐟',text:'मत्स्य पालन का प्रमुख स्रोत — उत्तर बिहार'},
+      {icon:'🏔️',text:'हिमालय की सबसे गहरी घाटी (Arun gorge) से निकलती है'}
+    ],
+    bpscTip:'कोसी को "बिहार का शोक" क्यों कहते हैं — यह प्रश्न हर BPSC में आता है। 2008 बाढ़, कोसी बैराज (वीरपुर), 7 धाराएँ (सप्तकोशी) — ये तीनों fact याद करें।',
+    badges:[{text:'बिहार का शोक',c:'#EF4444'},{text:'उत्तरी',c:'#FCA5A5'},{text:'नेपाल से',c:'#F87171'}]
+  },
+
+  {
+    id:'gandak', name:'Gandak', hindi:'गंडक नदी', type:'north',
+    emoji:'💧', tagline:'"नारायणी / सालिग्रामी" — नेपाल की पवित्र नदी',
+    color:'#22C55E', gradient:'#22C55E,#86EFAC',
+    origin:'धौलागिरि पर्वत (8167 मी), नेपाल हिमालय — मुस्तांग जिला',
+    originState:'नेपाल',
+    totalLength:'630 km',
+    biharLength:'~260 km',
+    mouth:'गंगा में मिलती है — हाजीपुर (वैशाली) में',
+    direction:'उत्तर-पश्चिम → दक्षिण-पूर्व',
+    entryPoint:'वाल्मीकिनगर, पश्चिमी चंपारण',
+    exitPoint:'हाजीपुर, वैशाली',
+    districts:['पश्चिमी चंपारण','पूर्वी चंपारण','सारण','मुजफ्फरपुर','वैशाली'],
+    leftTrib:['बूढ़ी गंडक (अलग नदी)','त्रिशुली','मार्स्यांगदी (नेपाल में)'],
+    rightTrib:['बाणगंगा'],
+    dams:[
+      {num:'1',name:'गंडक बैराज',sub:'Gandak Barrage',loc:'वाल्मीकिनगर, W. चंपारण',detail:'1970 में निर्मित — भारत-नेपाल संयुक्त। 744 मीटर लंबा। बिहार-UP दोनों को सिंचाई।'},
+      {num:'2',name:'त्रिवेणी नहर',sub:'Triveni Canal System',loc:'W. चंपारण',detail:'गंडक परियोजना की नहर प्रणाली — उत्तर बिहार में सिंचाई'}
+    ],
+    features:[
+      {icon:'🕉️',text:'नेपाल में "नारायणी" कहते हैं। शालिग्राम शिला (विष्णु की पूजा पत्थर) इसी में मिलती है'},
+      {icon:'🐅',text:'वाल्मीकि टाइगर रिजर्व गंडक तट पर — बिहार का एकमात्र Tiger Reserve'},
+      {icon:'🗺️',text:'बिहार और उत्तर प्रदेश की सीमा बनाती है'},
+      {icon:'🌾',text:'गंडक नहर परियोजना — उत्तर बिहार + पूर्वी UP की लाखों हेक्टेयर भूमि सींचती है'},
+      {icon:'💎',text:'बूढ़ी गंडक — गंडक से अलग नदी है (मुजफ्फरपुर, खगड़िया, बेगूसराय)'},
+      {icon:'⚡',text:'गंडक पनबिजली परियोजना — वाल्मीकिनगर (15 MW)'}
+    ],
+    bpscTip:'गंडक को नेपाल में "नारायणी" और "सालिग्रामी" कहते हैं। वाल्मीकि TigerReserve यहीं है। गंडक बैराज (वाल्मीकिनगर) 1970 में बना। बिहार-UP सीमा — यह परीक्षा में आता है।',
+    badges:[{text:'उत्तरी',c:'#22C55E'},{text:'नारायणी',c:'#4ADE80'},{text:'Tiger Reserve',c:'#86EFAC'}]
+  },
+
+  {
+    id:'son', name:'Son', hindi:'सोन नदी', type:'south',
+    emoji:'⛰️', tagline:'"दक्षिण की सबसे बड़ी सहायक" — पठार से आती है',
+    color:'#F97316', gradient:'#F97316,#FED7AA',
+    origin:'अमरकंटक पठार, अनूपुर जिला, मध्यप्रदेश (1,060 मी ऊँचाई)',
+    originState:'मध्यप्रदेश',
+    totalLength:'784 km',
+    biharLength:'~202 km',
+    mouth:'गंगा में मिलती है — आरा/पटना के पास (डिहरी के नीचे)',
+    direction:'पूर्व → उत्तर-पूर्व',
+    entryPoint:'Dehri-on-Sone, रोहतास जिला',
+    exitPoint:'पटना के पास गंगा में',
+    districts:['रोहतास','कैमूर (आंशिक)','औरंगाबाद','अरवल','भोजपुर','पटना'],
+    leftTrib:['रिहंद','कनहर','उत्तरी कोयल'],
+    rightTrib:['गोपद','बनास','जोहिला'],
+    dams:[
+      {num:'1',name:'इंद्रपुरी बैराज',sub:'Indrapuri Barrage',loc:'रोहतास जिला',detail:'1968 में बना — सोन नदी पर बिहार का मुख्य बैराज। सिंचाई नहरें।'},
+      {num:'2',name:'बाणसागर बाँध',sub:'Bansagar Dam',loc:'शहडोल, MP (ऊपरी सोन)',detail:'सोन नदी पर MP में — 1984 में निर्माण। विद्युत + सिंचाई।'},
+      {num:'3',name:'रिहंद बाँध',sub:'Rihand Dam',loc:'UP (सोन सहायक रिहंद पर)',detail:'गोविंद बल्लभ पंत सागर — एशिया का बड़ा जलाशय'}
+    ],
+    features:[
+      {icon:'🏔️',text:'गंगा की सबसे बड़ी दक्षिणी सहायक नदी (बिहार में)'},
+      {icon:'🪨',text:'रेत खनन के लिए प्रसिद्ध — बिहार में अवैध खनन का बड़ा मुद्दा'},
+      {icon:'💎',text:'ऐतिहासिक रूप से हीरे के लिए जानी जाती थी (बांदा-पन्ना क्षेत्र)'},
+      {icon:'🌊',text:'शुष्क मौसम में उथली (बालू दिखती है) — वर्षा में उफान'},
+      {icon:'🌾',text:'सोन नहर परियोजना — रोहतास, कैमूर, औरंगाबाद की सिंचाई'},
+      {icon:'🏛️',text:'Dehri-on-Sone — ऐतिहासिक व्यापारिक केंद्र, रोहतास जिला'}
+    ],
+    bpscTip:'सोन गंगा की सबसे बड़ी दक्षिणी सहायक (बिहार में) है। अमरकंटक से निकलती है जहाँ से नर्मदा भी निकलती है — दोनों विपरीत दिशाओं में। इंद्रपुरी बैराज (रोहतास) याद करें।',
+    badges:[{text:'दक्षिणी',c:'#F97316'},{text:'MP से',c:'#FB923C'},{text:'Sand Mining',c:'#FED7AA'}]
+  },
+
+  {
+    id:'bagmati', name:'Bagmati', hindi:'बागमती नदी', type:'north',
+    emoji:'🌿', tagline:'"नेपाल की गंगा" — काठमांडू की पवित्र नदी',
+    color:'#14B8A6', gradient:'#14B8A6,#99F6E4',
+    origin:'शिवपुरी पर्वत (महाभारत श्रृंखला), काठमांडू के उत्तर, नेपाल',
+    originState:'नेपाल',
+    totalLength:'597 km',
+    biharLength:'~394 km',
+    mouth:'कमला नदी में मिलती है — फिर गंगा में (खगड़िया)',
+    direction:'उत्तर → दक्षिण-पूर्व',
+    entryPoint:'सीतामढ़ी जिला (Dheng)',
+    exitPoint:'खगड़िया जिले में कमला से मिलती है',
+    districts:['सीतामढ़ी','शिवहर','मुजफ्फरपुर','दरभंगा','समस्तीपुर','खगड़िया'],
+    leftTrib:['लालबकेया','मनुष्मारा'],
+    rightTrib:['छोटी बागमती','कोला'],
+    dams:[
+      {num:'1',name:'ढेंग तटबंध',sub:'Dheng Embankment',loc:'सीतामढ़ी',detail:'बाढ़ नियंत्रण तटबंध — पूर्ण नहीं'},
+      {num:'2',name:'नेपाल तटबंध',sub:'Nepal Flood Control',loc:'नेपाल में',detail:'काठमांडू में बागमती नदी शोधन परियोजना चल रही है'}
+    ],
+    features:[
+      {icon:'🕌',text:'नेपाल में पशुपतिनाथ मंदिर (काठमांडू) बागमती के किनारे — हिंदुओं का महापवित्र स्थल'},
+      {icon:'😢',text:'बिहार में बाढ़ के लिए जानी जाती है — "नेपाल का शोक" भी कहते हैं'},
+      {icon:'🐢',text:'उत्तर बिहार में सर्वाधिक बाढ़ प्रभावित नदियों में एक'},
+      {icon:'🗺️',text:'सीतामढ़ी, शिवहर, दरभंगा, मुजफ्फरपुर — सभी जिलों में बाढ़'},
+      {icon:'🙏',text:'"नेपाल की गंगा" — काठमांडू में इसी में मृतकों का अंतिम संस्कार'},
+      {icon:'💧',text:'खगड़िया में कमला नदी से मिलती है — फिर गंगा में'}
+    ],
+    bpscTip:'बागमती नेपाल की पवित्र नदी (पशुपतिनाथ), बिहार में सीतामढ़ी से प्रवेश। 6 जिलों से गुजरती है। खगड़िया = तीन नदियों (गंगा+कोसी+बागमती) का संगम — यह BPSC में आया है।',
+    badges:[{text:'उत्तरी',c:'#14B8A6'},{text:'नेपाल से',c:'#2DD4BF'},{text:'पवित्र',c:'#99F6E4'}]
+  },
+
+  {
+    id:'kamla', name:'Kamla-Balan', hindi:'कमला-बलान नदी', type:'north',
+    emoji:'🏔️', tagline:'"मिथिला की नदी" — मधुबनी से बहती है',
+    color:'#A78BFA', gradient:'#A78BFA,#DDD6FE',
+    origin:'महाभारत पर्वत श्रृंखला, जनकपुर के उत्तर, नेपाल',
+    originState:'नेपाल',
+    totalLength:'328 km',
+    biharLength:'~145 km',
+    mouth:'कोसी में मिलती है — सहरसा जिले के पास',
+    direction:'उत्तर → दक्षिण',
+    entryPoint:'मधुबनी जिला',
+    exitPoint:'सहरसा',
+    districts:['मधुबनी','सुपौल','सहरसा','दरभंगा (आंशिक)'],
+    leftTrib:['बलान नदी','तिलयुगा'],
+    rightTrib:['धोरी'],
+    dams:[
+      {num:'1',name:'झंझारपुर तटबंध',sub:'Flood Control',loc:'मधुबनी',detail:'बाढ़ नियंत्रण हेतु — आंशिक'},
+      {num:'2',name:'कमला बैराज',sub:'Kamla Barrage',loc:'मधुबनी',detail:'सिंचाई परियोजना'}
+    ],
+    features:[
+      {icon:'🎨',text:'मधुबनी पेंटिंग (Madhubani Art) का क्षेत्र — इसी नदी तट की संस्कृति'},
+      {icon:'🌊',text:'मधुबनी जिले में बाढ़ का प्रमुख कारण'},
+      {icon:'🏛️',text:'मिथिला क्षेत्र की संस्कृति का केंद्र'},
+      {icon:'💧',text:'बलान नदी से मिलकर "कमला-बलान" कहलाती है'},
+      {icon:'🌾',text:'मधुबनी-दरभंगा की कृषि सिंचाई हेतु महत्वपूर्ण'}
+    ],
+    bpscTip:'कमला नदी मधुबनी जिले की प्रमुख नदी है। बागमती इसी में मिलती है। मधुबनी = GI Tag पेंटिंग + कमला नदी — यह connection परीक्षा में आता है।',
+    badges:[{text:'उत्तरी',c:'#A78BFA'},{text:'मिथिला',c:'#C4B5FD'},{text:'Nepal से',c:'#DDD6FE'}]
+  },
+
+  {
+    id:'budhi-gandak', name:'Budhi Gandak', hindi:'बूढ़ी गंडक नदी', type:'north',
+    emoji:'🌀', tagline:'"गंडक से अलग" — मुजफ्फरपुर की नदी',
+    color:'#34D399', gradient:'#34D399,#A7F3D0',
+    origin:'सोमेश्वर पर्वत की तलहटी, पश्चिमी चंपारण (बिहार में ही)',
+    originState:'बिहार (W. Champaran)',
+    totalLength:'~320 km',
+    biharLength:'~320 km (पूर्णतः बिहार में)',
+    mouth:'गंगा में मिलती है — मुंगेर जिले में',
+    direction:'पश्चिम → पूर्व',
+    entryPoint:'W. चंपारण में उद्गम',
+    exitPoint:'मुंगेर (गंगा में)',
+    districts:['पश्चिमी चंपारण','पूर्वी चंपारण','मुजफ्फरपुर','वैशाली','सारण','बेगूसराय','खगड़िया','मुंगेर'],
+    leftTrib:['टिउर','धनौती'],
+    rightTrib:['मसान','हरोहर'],
+    dams:[
+      {num:'1',name:'नोनाबाड़ बैराज',sub:'Nonabad Barrage',loc:'मुजफ्फरपुर',detail:'बूढ़ी गंडक पर सिंचाई बैराज'},
+      {num:'2',name:'तटबंध',sub:'Both Banks',loc:'समस्तीपुर-बेगूसराय',detail:'दोनों किनारों पर बाढ़ नियंत्रण तटबंध'}
+    ],
+    features:[
+      {icon:'⚠️',text:'यह गंडक नदी से पूर्णतः अलग नदी है — परीक्षा में confusion होती है'},
+      {icon:'🌊',text:'उत्तर बिहार में प्रमुख बाढ़ कारण — मुजफ्फरपुर से गुजरती है'},
+      {icon:'🗺️',text:'8 जिलों से होकर बहती है — सबसे अधिक जिलों वाली उत्तर बिहार नदी'},
+      {icon:'🌾',text:'मुजफ्फरपुर की लीची और मक्का खेती को पानी देती है'},
+      {icon:'🏛️',text:'वैशाली (विश्व प्रथम गणतंत्र) के पास से बहती है'}
+    ],
+    bpscTip:'BPSC में अक्सर पूछा जाता है — "बूढ़ी गंडक और गंडक क्या एक ही नदी है?" — नहीं! दोनों अलग हैं। बूढ़ी गंडक W. Champaran से निकलती है, मुंगेर में गंगा से मिलती है।',
+    badges:[{text:'उत्तरी',c:'#34D399'},{text:'बिहार से',c:'#6EE7B7'},{text:'8 जिले',c:'#A7F3D0'}]
+  },
+
+  {
+    id:'punpun', name:'Punpun', hindi:'पुनपुन नदी', type:'south',
+    emoji:'🪨', tagline:'"गया की नदी" — फल्गु नदी को जोड़ती है',
+    color:'#FB923C', gradient:'#FB923C,#FED7AA',
+    origin:'छोटानागपुर पठार, पलामू जिला, झारखंड',
+    originState:'झारखंड',
+    totalLength:'~200 km',
+    biharLength:'~170 km',
+    mouth:'गंगा में मिलती है — पटना (फतुहा) के दक्षिण में',
+    direction:'दक्षिण-पश्चिम → उत्तर',
+    entryPoint:'औरंगाबाद जिला',
+    exitPoint:'पटना — फतुहा',
+    districts:['औरंगाबाद','जहानाबाद','अरवल','पटना'],
+    leftTrib:['मोहाने','वाव'],
+    rightTrib:['धोबिनी'],
+    dams:[
+      {num:'1',name:'पुनपुन बैराज',sub:'Minor Barrage',loc:'औरंगाबाद',detail:'छोटी सिंचाई परियोजना'}
+    ],
+    features:[
+      {icon:'🏛️',text:'पटना (पाटलिपुत्र) का निर्माण गंगा-पुनपुन संगम पर हुआ था'},
+      {icon:'🕉️',text:'पितृपक्ष (श्राद्ध) में गया के पास फल्गु नदी से इसका संबंध'},
+      {icon:'🌊',text:'मानसून में उफान, गर्मी में सूखती है'},
+      {icon:'🗺️',text:'दक्षिण बिहार की प्रमुख नदी — मगध क्षेत्र की सिंचाई'}
+    ],
+    bpscTip:'पुनपुन पटना में गंगा से मिलती है। पाटलिपुत्र की स्थापना पुनपुन-गंगा संगम पर — यह इतिहास प्रश्न में आता है। दक्षिणी सहायक है।',
+    badges:[{text:'दक्षिणी',c:'#FB923C'},{text:'झारखंड से',c:'#FDBA74'},{text:'Patna',c:'#FED7AA'}]
+  },
+
+  {
+    id:'falgu', name:'Falgu', hindi:'फल्गु नदी', type:'south',
+    emoji:'🙏', tagline:'"गया की पवित्र नदी" — पिंडदान का स्थल',
+    color:'#F59E0B', gradient:'#F59E0B,#FDE68A',
+    origin:'छोटानागपुर पठार — निरंजना और मोहाना नदियों का संगम (बोधगया)',
+    originState:'झारखंड/बिहार सीमा',
+    totalLength:'~140 km',
+    biharLength:'~140 km',
+    mouth:'गंगा में मिलती है — पटना के दक्षिण में (फतुहा के पास)',
+    direction:'दक्षिण → उत्तर',
+    entryPoint:'बोधगया (गया)',
+    exitPoint:'पटना जिला',
+    districts:['गया','जहानाबाद','पटना (आंशिक)'],
+    leftTrib:['निरंजना (Lilajan)','मोहाना'],
+    rightTrib:[''],
+    dams:[
+      {num:'1',name:'गया तटबंध',sub:'Flood Bunds',loc:'गया शहर',detail:'शहर सुरक्षा हेतु तटबंध'},
+      {num:'2',name:'रबर बाँध',sub:'Rubber Dam, Gaya',loc:'गया',detail:'नया rubber dam — पर्यटन + पानी संरक्षण'}
+    ],
+    features:[
+      {icon:'🙏',text:'गया में पितृपक्ष (श्राद्ध) — हिंदू धर्म का सबसे बड़ा पितृ तर्पण स्थल'},
+      {icon:'🏛️',text:'बोधगया में गौतम बुद्ध ने इसी के तट पर तपस्या की (निरंजना नाम से)'},
+      {icon:'🌵',text:'गर्मी में लगभग सूखी — बालू ही दिखती है, फिर भी पवित्र मानी जाती है'},
+      {icon:'🗺️',text:'निरंजना + मोहाना का संगम = फल्गु (बोधगया में)'},
+      {icon:'🕉️',text:'रामायण में राम-सीता ने यहाँ राजा दशरथ का पिंडदान किया'}
+    ],
+    bpscTip:'फल्गु नदी गया में बहती है। बुद्ध ने बोधगया में "निरंजना" (फल्गु की धारा) के किनारे तपस्या की — यह बौद्ध धर्म प्रश्न में आता है। पितृपक्ष मेला प्रश्न में भी।',
+    badges:[{text:'दक्षिणी',c:'#F59E0B'},{text:'बोधगया',c:'#FCD34D'},{text:'पवित्र',c:'#FDE68A'}]
+  },
+
+  {
+    id:'ghaghra', name:'Ghaghra', hindi:'घाघरा नदी', type:'north',
+    emoji:'🏔️', tagline:'"सरयू" — UP-बिहार सीमा से गुजरती है',
+    color:'#60A5FA', gradient:'#60A5FA,#BFDBFE',
+    origin:'तिब्बत पठार (मापचाचुंगो हिमनद), नेपाल-तिब्बत सीमा',
+    originState:'तिब्बत/नेपाल',
+    totalLength:'1,080 km',
+    biharLength:'~83 km (सीमा पर)',
+    mouth:'गंगा में मिलती है — छपरा, सारण जिले में',
+    direction:'पश्चिम → पूर्व',
+    entryPoint:'गोपालगंज-सारण जिला सीमा',
+    exitPoint:'छपरा, सारण (गंगा संगम)',
+    districts:['गोपालगंज','सारण (छपरा)'],
+    leftTrib:['राप्ती','कुवानो','शारदा'],
+    rightTrib:[''],
+    dams:[
+      {num:'1',name:'बाराबंकी बैराज',sub:'UP में',loc:'UP',detail:'UP में निर्मित — सरयू परियोजना'},
+      {num:'2',name:'गिरिजापुरी बैराज',sub:'UP',loc:'UP',detail:'UP में — सिंचाई'}
+    ],
+    features:[
+      {icon:'🕉️',text:'अयोध्या (UP) में सरयू के नाम से प्रसिद्ध — राम की जन्मभूमि की नदी'},
+      {icon:'🗺️',text:'बिहार में घाघरा UP-Bihar सीमा का कार्य करती है'},
+      {icon:'🌊',text:'छपरा (सारण) में गंगा से मिलती है — बड़ा संगम'},
+      {icon:'🏔️',text:'हिमालय की गहरी घाटियों (Humla, कर्णाली) से निकलती है'},
+      {icon:'⚡',text:'नेपाल में कर्णाली कहलाती है'}
+    ],
+    bpscTip:'घाघरा को नेपाल में "कर्णाली" और UP में "सरयू" कहते हैं। बिहार में यह सारण (छपरा) में गंगा से मिलती है। अयोध्या-राम connection — इतिहास में आता है।',
+    badges:[{text:'उत्तरी',c:'#60A5FA'},{text:'सरयू/कर्णाली',c:'#93C5FD'},{text:'UP सीमा',c:'#BFDBFE'}]
+  },
+
+  {
+    id:'mahananda', name:'Mahananda', hindi:'महानंदा नदी', type:'north',
+    emoji:'🌿', tagline:'"पूर्णिया की नदी" — WB-बिहार सीमा',
+    color:'#2DD4BF', gradient:'#2DD4BF,#99F6E4',
+    origin:'दार्जिलिंग पहाड़ी (पागलाझोरा के पास), पश्चिम बंगाल',
+    originState:'पश्चिम बंगाल',
+    totalLength:'360 km',
+    biharLength:'~180 km',
+    mouth:'गंगा में मिलती है — मनिहारी के पास (कटिहार-WB सीमा)',
+    direction:'उत्तर → दक्षिण',
+    entryPoint:'किशनगंज जिला',
+    exitPoint:'कटिहार (गंगा में)',
+    districts:['किशनगंज','पूर्णिया','कटिहार'],
+    leftTrib:['मेची','कनकाई','बालासन'],
+    rightTrib:['नागर'],
+    dams:[
+      {num:'1',name:'महानंदा बैराज',sub:'Mahananda Barrage',loc:'चोपड़ा, WB',detail:'WB में — मालदा के पास, सिंचाई एवं बाढ़ नियंत्रण'}
+    ],
+    features:[
+      {icon:'🍵',text:'किशनगंज में चाय बागान इसी नदी के कारण — बिहार का एकमात्र Tea District'},
+      {icon:'🗺️',text:'बिहार-पश्चिम बंगाल सीमा के पास बहती है'},
+      {icon:'🌊',text:'पूर्णिया और किशनगंज में बाढ़ का कारण'},
+      {icon:'🌿',text:'घना जंगल और जैव विविधता — किशनगंज क्षेत्र'}
+    ],
+    bpscTip:'महानंदा किशनगंज से बिहार में प्रवेश करती है — किशनगंज = बिहार का चाय जिला। गंगा से कटिहार में मिलती है। WB से आती है।',
+    badges:[{text:'उत्तरी',c:'#2DD4BF'},{text:'WB से',c:'#5EEAD4'},{text:'Tea District',c:'#99F6E4'}]
+  },
+
+  {
+    id:'auranga', name:'Auranga', hindi:'औरंगा नदी', type:'south',
+    emoji:'🌲', tagline:'"औरंगाबाद की नदी" — सोन की सहायक',
+    color:'#84CC16', gradient:'#84CC16,#D9F99D',
+    origin:'छोटानागपुर पठार, झारखंड-बिहार सीमा',
+    originState:'झारखंड',
+    totalLength:'~157 km',
+    biharLength:'~130 km',
+    mouth:'सोन नदी में मिलती है — रोहतास जिले में',
+    direction:'दक्षिण → उत्तर',
+    entryPoint:'औरंगाबाद जिला',
+    exitPoint:'रोहतास',
+    districts:['औरंगाबाद','रोहतास'],
+    leftTrib:[''],rightTrib:[''],
+    dams:[
+      {num:'1',name:'देव मंदिर के पास',sub:'Minor Weirs',loc:'औरंगाबाद',detail:'छोटी बाँध संरचनाएँ — सिंचाई'}
+    ],
+    features:[
+      {icon:'☀️',text:'देव सूर्य मंदिर (औरंगाबाद) — छठ पर्व स्थल — इसी तट पर'},
+      {icon:'🌊',text:'सोन की महत्वपूर्ण सहायक नदी'},
+      {icon:'🌳',text:'वनाच्छादित क्षेत्र — कैमूर पहाड़ी से'},
+      {icon:'🌾',text:'औरंगाबाद की कृषि भूमि को जल प्रदान करती है'}
+    ],
+    bpscTip:'औरंगा नदी औरंगाबाद जिले की प्रमुख नदी है। देव सूर्य मंदिर इसी किनारे — छठ पर्व प्रश्नों में आता है। सोन की सहायक।',
+    badges:[{text:'दक्षिणी',c:'#84CC16'},{text:'सोन सहायक',c:'#A3E635'},{text:'Jharkhand से',c:'#D9F99D'}]
+  },
+
+  {
+    id:'sone-north', name:'Sone (North Koel)', hindi:'उत्तरी कोयल / सोन', type:'south',
+    emoji:'⚡', tagline:'"पलामू की नदी" — सोन की प्रमुख सहायक',
+    color:'#E879F9', gradient:'#E879F9,#F5D0FE',
+    origin:'छोटानागपुर पठार, हजारीबाग, झारखंड',
+    originState:'झारखंड',
+    totalLength:'~260 km',
+    biharLength:'~50 km (रोहतास)',
+    mouth:'सोन नदी में मिलती है — रोहतास जिले में',
+    direction:'उत्तर-पूर्व',
+    entryPoint:'रोहतास जिला',
+    exitPoint:'रोहतास (सोन में)',
+    districts:['रोहतास (आंशिक)'],
+    leftTrib:['शंख नदी'],rightTrib:[''],
+    dams:[
+      {num:'1',name:'North Koel Reservoir',sub:'Mandal Dam',loc:'पलामू, झारखंड',detail:'झारखंड में — उत्तरी कोयल परियोजना'}
+    ],
+    features:[
+      {icon:'⚡',text:'उत्तरी कोयल परियोजना (झारखंड) — जल विद्युत'},
+      {icon:'🌊',text:'सोन नदी की सबसे बड़ी सहायक'},
+      {icon:'🗺️',text:'झारखंड-बिहार सीमा पर बहती है'}
+    ],
+    bpscTip:'उत्तरी कोयल सोन की प्रमुख सहायक है। रोहतास जिले में प्रवेश। पलामू (झारखंड) से आती है।',
+    badges:[{text:'दक्षिणी',c:'#E879F9'},{text:'सोन सहायक',c:'#F0ABFC'},{text:'Jharkhand',c:'#F5D0FE'}]
+  },
+
+  {
+    id:'lakhandei', name:'Lakhandei', hindi:'लखनदेई नदी', type:'north',
+    emoji:'🌾', tagline:'"सीतामढ़ी की नदी" — उत्तरी बाढ़ क्षेत्र',
+    color:'#FB7185', gradient:'#FB7185,#FECDD3',
+    origin:'नेपाल तराई क्षेत्र',
+    originState:'नेपाल',
+    totalLength:'~120 km',
+    biharLength:'~110 km',
+    mouth:'बागमती नदी में मिलती है — सीतामढ़ी',
+    direction:'उत्तर → दक्षिण',
+    entryPoint:'सीतामढ़ी',
+    exitPoint:'सीतामढ़ी (बागमती में)',
+    districts:['सीतामढ़ी','शिवहर (आंशिक)'],
+    leftTrib:[''],rightTrib:[''],
+    dams:[{num:'1',name:'तटबंध',sub:'Flood Embankment',loc:'सीतामढ़ी',detail:'बाढ़ नियंत्रण'}],
+    features:[
+      {icon:'🌊',text:'सीतामढ़ी में बाढ़ का प्रमुख कारण'},
+      {icon:'🌾',text:'नेपाल तराई से आती है — बरसाती नदी'},
+      {icon:'🙏',text:'सीतामढ़ी = सीता जन्मस्थली — पवित्र क्षेत्र'}
+    ],
+    bpscTip:'लखनदेई सीतामढ़ी की नदी है। बागमती में मिलती है। सीता जन्मस्थली प्रश्नों में यह आती है।',
+    badges:[{text:'उत्तरी',c:'#FB7185'},{text:'नेपाल से',c:'#FDA4AF'},{text:'सीतामढ़ी',c:'#FECDD3'}]
+  }
+];
+
+const REVISION_TABLES = [
+  {
+    title:'📏 नदी लंबाई तुलना (बिहार में)',
+    cols:['नदी','प्रकार','कुल लंबाई','बिहार में','मुहाना'],
+    rows: RIVERS.map(r=>[r.name+' ('+r.hindi.split(' ')[0]+')', r.type==='main'?'मुख्य':r.type==='north'?'उत्तरी':'दक्षिणी', r.totalLength, r.biharLength, r.mouth.split('—')[0].trim()])
+  },
+  {
+    title:'🗺️ उद्गम तुलना',
+    cols:['नदी','उद्गम स्थान','राज्य/देश','प्रवेश बिंदु (बिहार)'],
+    rows: RIVERS.map(r=>[r.name, r.origin.split(',')[0], r.originState, r.entryPoint])
+  }
+];
+
+const PYQ_DATA = [
+  {q:'कोसी नदी को "बिहार का शोक" क्यों कहा जाता है?', a:'बार-बार अपना मार्ग बदलती है (200 वर्षों में 120 km); प्रतिवर्ष भीषण बाढ़।'},
+  {q:'गंगा नदी बिहार में किस जिले से प्रवेश करती है?', a:'बक्सर जिले से (चौसा के पास)।'},
+  {q:'बिहार में गंडक नदी का नेपाली नाम क्या है?', a:'नारायणी / सालिग्रामी।'},
+  {q:'सोन नदी का उद्गम स्थान कहाँ है?', a:'अमरकंटक पठार, अनूपुर, मध्यप्रदेश।'},
+  {q:'कोसी बैराज (Kosi Barrage) कहाँ स्थित है?', a:'वीरपुर (Birpur), सुपौल जिला — 1963 में भारत-नेपाल संयुक्त निर्माण।'},
+  {q:'गंडक बैराज कहाँ और कब बना?', a:'वाल्मीकिनगर, W. चंपारण — 1970 में।'},
+  {q:'बागमती नदी बिहार के किस जिले से प्रवेश करती है?', a:'सीतामढ़ी जिले से।'},
+  {q:'बूढ़ी गंडक और गंडक में क्या अंतर है?', a:'दोनों अलग नदियाँ हैं। बूढ़ी गंडक W. Champaran से निकलती है; गंडक नेपाल (धौलागिरि) से।'},
+  {q:'गंगा की दक्षिणी सहायक नदियाँ कौन सी हैं (बिहार में)?', a:'सोन, पुनपुन, फल्गु (मुख्य)।'},
+  {q:'बिहार में राष्ट्रीय जलमार्ग-1 किस नदी पर है?', a:'गंगा नदी (प्रयागराज से हल्दिया तक — 1620 km)।'},
+  {q:'फल्गु नदी का ऐतिहासिक/धार्मिक महत्व क्या है?', a:'गया में पितृपक्ष (श्राद्ध) स्थल। बोधगया में "निरंजना" — बुद्ध ने यहीं तपस्या की।'},
+  {q:'घाघरा नदी को अयोध्या (UP) में किस नाम से जाना जाता है?', a:'सरयू नदी।'},
+  {q:'गंगा नदी में राष्ट्रीय जलीय जीव कौन सा है?', a:'गंगा डॉल्फिन (शिशुमार)।'}
+];
+
+// ============================================================
+//  RENDER FUNCTIONS
+// ============================================================
+let currentFilter = 'all';
+
+function typeLabel(t){
+  if(t==='main') return {txt:'मुख्य नदी', c:'#3B9EFF'};
+  if(t==='north') return {txt:'उत्तरी सहायक', c:'#22C55E'};
+  return {txt:'दक्षिणी सहायक', c:'#F97316'};
+}
+
+function renderCard(r, idx){
+  const tl = typeLabel(r.type);
+  const div = document.createElement('div');
+  div.className = 'river-card';
+  div.setAttribute('data-type', r.type);
+  div.setAttribute('data-id', r.id);
+  div.style.animationDelay = Math.min(idx*0.04,0.5)+'s';
+
+  const distFlow = r.districts.map(d=>`<span class="dist-node">${d}</span><span class="dist-arrow">→</span>`).join('');
+  const leftTribs = r.leftTrib.filter(x=>x).map(t=>`<span class="trib-chip" style="border-color:rgba(96,165,250,0.2);color:#93C5FD">◀ ${t}</span>`).join('');
+  const rightTribs = r.rightTrib.filter(x=>x).map(t=>`<span class="trib-chip" style="border-color:rgba(249,115,22,0.2);color:#FCA5A5">▶ ${t}</span>`).join('');
+  const damsHtml = r.dams.map(d=>`
+    <div class="dam-item">
+      <div class="dam-num">${d.num}</div>
+      <div><div class="dam-name">${d.name}</div><div class="dam-sub">${d.sub} — ${d.detail}</div></div>
+      <div class="dam-loc">${d.loc}</div>
+    </div>`).join('');
+  const featHtml = r.features.map(f=>`<div class="feat-item"><span class="feat-icon">${f.icon}</span><span>${f.text}</span></div>`).join('');
+  const badgesHtml = r.badges.map(b=>`<span class="rc-badge" style="color:${b.c};border-color:${b.c}44;background:${b.c}11">${b.text}</span>`).join('');
+
+  div.innerHTML = `
+    <div class="rc-band" style="background:linear-gradient(90deg,${r.gradient})"></div>
+    <div class="rc-header" onclick="toggleCard('${r.id}')">
+      <div class="rc-emoji">${r.emoji}</div>
+      <div class="rc-title-block">
+        <div class="rc-name-en" style="color:${r.color}">${r.name}</div>
+        <div class="rc-name-hi">${r.hindi}</div>
+        <div class="rc-tagline">${r.tagline}</div>
+        <div class="rc-badges">${badgesHtml}<span class="rc-badge" style="color:${tl.c};border-color:${tl.c}44;background:${tl.c}11">${tl.txt}</span></div>
+      </div>
+      <div class="expand-btn" id="ebtn-${r.id}">▼</div>
+    </div>
+    <div class="rc-stats-row">
+      <div class="rc-stat">
+        <div class="rc-stat-label">📍 उद्गम</div>
+        <div class="rc-stat-val" style="font-size:11px;font-family:'Outfit',sans-serif">${r.origin.split(',')[0]}</div>
+      </div>
+      <div class="rc-stat">
+        <div class="rc-stat-label">📏 कुल लंबाई</div>
+        <div class="rc-stat-val">${r.totalLength}</div>
+      </div>
+      <div class="rc-stat">
+        <div class="rc-stat-label">🌊 बिहार में</div>
+        <div class="rc-stat-val">${r.biharLength}</div>
+      </div>
+    </div>
+    <div class="rc-body" id="body-${r.id}">
+      <div class="rc-section">
+        <div class="rc-section-title">🗺️ उद्गम और मुहाना</div>
+        <div class="info-grid">
+          <div class="info-cell"><div class="info-cell-label">उद्गम (Origin)</div><div class="info-cell-val">${r.origin}</div></div>
+          <div class="info-cell"><div class="info-cell-label">मुहाना (Mouth)</div><div class="info-cell-val">${r.mouth}</div></div>
+          <div class="info-cell"><div class="info-cell-label">बिहार प्रवेश</div><div class="info-cell-val">${r.entryPoint}</div></div>
+          <div class="info-cell"><div class="info-cell-label">बिहार से निकास</div><div class="info-cell-val">${r.exitPoint}</div></div>
+          <div class="info-cell"><div class="info-cell-label">दिशा</div><div class="info-cell-val">${r.direction}</div></div>
+          <div class="info-cell"><div class="info-cell-label">उद्गम राज्य/देश</div><div class="info-cell-val">${r.originState}</div></div>
+        </div>
+      </div>
+
+      <div class="rc-section">
+        <div class="rc-section-title">📍 जिले (बहाव क्रम)</div>
+        <div class="districts-flow">${distFlow}<span class="dist-node" style="border-color:${r.color}44;color:${r.color}">मुहाना</span></div>
+      </div>
+
+      ${(leftTribs||rightTribs) ? `
+      <div class="rc-section">
+        <div class="rc-section-title">💧 सहायक नदियाँ (Tributaries)</div>
+        <div class="trib-chips">${leftTribs}${rightTribs}</div>
+      </div>` : ''}
+
+      <div class="rc-section">
+        <div class="rc-section-title">🏗️ प्रमुख बाँध / बैराज</div>
+        <div class="dams-list">${damsHtml || '<div style="color:var(--text-dim);font-size:13px">कोई प्रमुख बाँध नहीं</div>'}</div>
+      </div>
+
+      <div class="rc-section">
+        <div class="rc-section-title">⭐ विशेषताएँ (Key Features)</div>
+        <div class="features-list">${featHtml}</div>
+      </div>
+
+      <div class="rc-section">
+        <div class="bpsc-tip">
+          <div class="bpsc-tip-head">🎯 BPSC Exam Tip</div>
+          <div class="bpsc-tip-body">${r.bpscTip}</div>
+        </div>
+      </div>
+    </div>`;
+  return div;
+}
+
+function toggleCard(id){
+  const body = document.getElementById('body-'+id);
+  const btn = document.getElementById('ebtn-'+id);
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  btn.classList.toggle('open', !isOpen);
+}
+
+function renderRivers(list){
+  const cont = document.getElementById('rivContainer');
+  cont.innerHTML='';
+  document.getElementById('resCount').textContent = list.length+' नदियाँ';
+  list.forEach((r,i) => cont.appendChild(renderCard(r,i)));
+}
+
+function setF(f, btn){
+  currentFilter=f;
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  applySearch();
+}
+function applySearch(){
+  const q = document.getElementById('searchInp').value.toLowerCase();
+  let list = RIVERS;
+  if(currentFilter!=='all') list=list.filter(r=>r.type===currentFilter);
+  if(q) list=list.filter(r=>
+    r.name.toLowerCase().includes(q) || r.hindi.includes(q) ||
+    r.originState.toLowerCase().includes(q) ||
+    r.districts.some(d=>d.toLowerCase().includes(q)) ||
+    r.origin.toLowerCase().includes(q)
+  );
+  renderRivers(list);
+}
+
+// Revision
+function renderRevision(){
+  const body = document.getElementById('revBody');
+
+  // Comparison table
+  REVISION_TABLES.forEach(tbl=>{
+    const sec = document.createElement('div'); sec.className='rev-section';
+    sec.innerHTML=`<div class="rev-sec-title">${tbl.title}</div>
+      <div style="overflow-x:auto">
+      <table class="compare-table">
+        <thead><tr>${tbl.cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead>
+        <tbody>${tbl.rows.map(row=>`<tr>${row.map((cell,i)=>`<td class="${i===0?'td-river':i===2||i===3?'td-mono':''}">${cell}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table></div>`;
+    body.appendChild(sec);
+  });
+
+  // Key facts
+  const facts=[
+    {title:'🏆 महत्वपूर्ण तथ्य — परीक्षा के लिए', items:[
+      {k:'बिहार की सबसे लंबी नदी', v:'गंगा (बिहार में ~445 km)'},
+      {k:'"बिहार का शोक"', v:'कोसी नदी'},
+      {k:'सबसे लंबी उत्तरी सहायक', v:'घाघरा (1080 km कुल)'},
+      {k:'दक्षिण की सबसे बड़ी सहायक', v:'सोन नदी'},
+      {k:'नेपाल से आने वाली नदियाँ', v:'कोसी, गंडक, बागमती, कमला, घाघरा, महानंदा, लखनदेई'},
+      {k:'झारखंड/MP पठार से', v:'सोन, पुनपुन, फल्गु, औरंगा, उत्तरी कोयल'},
+      {k:'राष्ट्रीय जलमार्ग NW-1', v:'गंगा नदी (प्रयागराज–हल्दिया)'},
+      {k:'गंगा डॉल्फिन', v:'राष्ट्रीय जलीय जीव, बिहार में सर्वाधिक'},
+      {k:'बिहार का एकमात्र Tiger Reserve', v:'वाल्मीकि TigerReserve — गंडक तट'},
+      {k:'तीन नदियों का संगम', v:'खगड़िया — गंगा+कोसी+बागमती'},
+    ]}
+  ];
+  facts.forEach(f=>{
+    const sec = document.createElement('div'); sec.className='rev-section';
+    sec.innerHTML=`<div class="rev-sec-title">${f.title}</div>
+      <div style="overflow-x:auto"><table class="compare-table"><tbody>
+        ${f.items.map(item=>`<tr><td style="color:var(--text-muted)">${item.k}</td><td class="td-river">${item.v}</td></tr>`).join('')}
+      </tbody></table></div>`;
+    body.appendChild(sec);
+  });
+
+  // PYQ
+  const pyqSec = document.createElement('div'); pyqSec.className='rev-section';
+  pyqSec.innerHTML=`<div class="rev-sec-title">📝 PYQ Pattern (BPSC Mains + Prelims)</div><div class="pyq-grid">
+    ${PYQ_DATA.map((q,i)=>`<div class="pyq-card">
+      <div class="pyq-n">Q.${String(i+1).padStart(2,'0')}</div>
+      <div class="pyq-q">${q.q}</div>
+      <div class="pyq-a">✅ ${q.a}</div>
+    </div>`).join('')}
+  </div>`;
+  body.appendChild(pyqSec);
+}
+
+// Screen nav
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.bnav-item').forEach(b=>b.classList.remove('on'));
+  const map={
+    's-intro':'bn-intro','s-rivers':'bn-rivers','s-revision':'bn-revision'
+  };
+  const el=document.getElementById(map[id]);
+  if(el) el.classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// Init
+document.addEventListener('DOMContentLoaded',()=>{
+  renderRivers(RIVERS);
+  renderRevision();
+  document.getElementById('searchInp').addEventListener('input', applySearch);
+});
+</script>
+</body>
+</html>
